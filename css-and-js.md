@@ -80,4 +80,4 @@ JS scope for each module is isolated by function wrappings. Console is override 
 
 Note: *modules* can be included multiple times, do `mod.elements` is an array of all the root elements.
 
-[create]: https://github.com/harttle/brick.js/wiki/create-a-module
+[create]: https://github.com/harttle/brick.js/wiki/a-simple-module
