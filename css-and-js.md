@@ -73,6 +73,11 @@ JS scope for each module is isolated by function wrappings. Console is override 
 [hello-world] am logging
 ```
 
-`mod` contains current module information. Eg: `mod.name === 'helloWorld'` (camel-cased)
+`mod` contains current module information. Eg: 
+
+* `mod.name === 'helloWorld'` (camel-cased)
+* `mod.elements === <root elements of current module>`
+
+Note: *modules* can be included multiple times, do `mod.elements` is an array of all the root elements.
 
 [create]: https://github.com/harttle/brick.js/wiki/create-a-module
