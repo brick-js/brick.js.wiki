@@ -49,8 +49,8 @@ Run the server and `localhost:3000/hello-world` will present:
 <p>Hello World!</p>
 ```
 
-Next Tutorial: [How to add some CSS and JS?][cssjs]
+Next Tutorial: [CSS and JS][cssjs]
 
-[cssjs]: https://github.com/harttle/brick.js/wiki/how-to-add-some-css-and-js
+[cssjs]: https://github.com/harttle/brick.js/wiki/css-and-js
 [path]: https://github.com/harttle/brick.js#pathsvr
 [brick-hbs]: https://github.com/harttle/brick-hbs
