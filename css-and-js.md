@@ -51,11 +51,11 @@ The output CSS at `localhost:3000/brick.js/site.css` should looks like:
 
 CSS file from all modules are concatenated into the `site.css`.
 
-### Javascript File
+### JS File
 
 Your `client.js`:
 
-```
+```javascript
 console.log('am logging');
 ```
 
