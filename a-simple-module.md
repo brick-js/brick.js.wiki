@@ -11,7 +11,7 @@ A *module* consists of:
 
 These filenames are configurable in [config.file][path]. `index.css` is LESS enabled by default. These files are automatically binded. Now let's create the first module!
 
-### Module Directory
+### Directory Tree
 
 Create a a subdirectory named `hello-world` in the `config.root` directory:
 
@@ -22,7 +22,7 @@ Create a a subdirectory named `hello-world` in the `config.root` directory:
      |- server.js
 ```
 
-### Module files
+### Template File
 
 `index.html` is required for each module. `server.js` is required for modules need a URL. 
 
@@ -32,9 +32,20 @@ This is a minimal `index.html`:
 <p>Hello {{somebody}}!</p>
 ```
 
-> `index.html` will be rendered by `config.engine`.
+`index.html` will be rendered by `config.engine`.
 
-Corresponding `server.js`:
+### Server File
+
+In the corresponding `server.js`, you can provide a *mounting URL* and *context resolver*.
+
+* `exports.url` is [Express.js][express] compatible (same as `router.use` and `app.use`)
+* `exports.resolver` will receive [Express.js req][req] to resolve context for `index.html`
+
+When the context is ready, `done` is called with your context. When there's an error, fail should be called.
+
+> Note: 
+> * If you call `fail(err)`, `err.status` will be used as HTTP response status code.
+> * In `resolver` *Function*, `this.context` refer to the context set by parent controllers' `done` callback (recursively).
 
 ```js
 exports.url = '/hello-world';
@@ -42,6 +53,8 @@ exports.resolver = function(req, done, fail){
     done({somebody: 'World'});
 };
 ```
+
+### Run!
 
 Run the server and `localhost:3000/hello-world` will present:
 
@@ -51,6 +64,8 @@ Run the server and `localhost:3000/hello-world` will present:
 
 Next Tutorial: [CSS and JS][cssjs]
 
+[express]: http://expressjs.com/en/index.html
 [cssjs]: https://github.com/harttle/brick.js/wiki/css-and-js
 [path]: https://github.com/harttle/brick.js#pathsvr
 [brick-hbs]: https://github.com/harttle/brick-hbs
+[req]: http://expressjs.com/zh/4x/api.html#request
