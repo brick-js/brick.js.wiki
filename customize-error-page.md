@@ -20,7 +20,7 @@ exports.resolver = function(req, done, fail){
 }
 ```
 
-> `this.context` is inherited from parent controllers.
+> `this.context` is inherited from parent controllers' `done` argument.
 
 `index.html`:
 
