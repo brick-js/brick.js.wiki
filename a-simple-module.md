@@ -9,7 +9,30 @@ A *module* consists of:
 - `server.js`: Server controller. Optional.
 - `client.js`: Client JS. Optional.
 
-These filenames are configurable in [config.file][path]. `index.css` is LESS enabled by default. These files are automatically binded. Now let's create the first module!
+These filenames are configurable in [config.file][path]. Further more, A *module* can include a `package.json`, settings in which will be respected:
+
+```
+{
+  "name": "sample-module",
+  "version": "1.0.0",
+  "html": {
+    "entry": "htmls/my-html.hbs",
+    "engine: "hbs"
+  },
+  "css": {
+    "entry": "main.less",
+    "processor": "less"
+  },
+  "client": {
+    "entry": "entry.js"
+  },
+  "server": {
+    "entry": "svr.js"
+  }
+}
+```
+
+Now let's create the first module!
 
 ### Directory Tree
 
