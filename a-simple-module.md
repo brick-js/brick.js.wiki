@@ -53,7 +53,7 @@ This is a minimal `index.html`:
 <p>Hello {{somebody}}!</p>
 ```
 
-`index.html` will be rendered by `config.engine`.
+`index.html` will be rendered by the engine registered by `brk.engine('html', <engine?>)`.
 
 ### Server File
 
