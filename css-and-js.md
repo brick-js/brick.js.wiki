@@ -62,8 +62,8 @@ console.log('am logging');
 Output JS at `localhost:3000/brick.js/site.js` looks like:
 
 ```js
-window.brk.navbar=function(mod, console){
-    console.log('am logging');
+window.brk.navbar=function(brk){
+    brk.console.log(brk.module + ' loaded');
 }
 ```
 
@@ -73,10 +73,11 @@ JS scope for each module is isolated by function wrappings. Console is override 
 [hello-world] am logging
 ```
 
-`mod` contains current module information. Eg: 
+`brk` contains current module information. Eg: 
 
-* `mod.name === 'helloWorld'` (camel-cased)
-* `mod.elements === <root elements of current module>`
+* `brk.module === 'helloWorld'` (camel-cased)
+* `brk.console (an elegant console binded to current module!)
+* `brk.elements === <root elements of current module>`
 
 Note: *modules* can be included multiple times, do `mod.elements` is an array of all the root elements.
 
