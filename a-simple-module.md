@@ -64,9 +64,9 @@ In the corresponding `server.js`, you can provide a *mounting URL* and *context 
 
 When the context is ready, `done` is called with your context. When there's an error, fail should be called.
 
-> Note: 
-> * If you call `fail(err)`, `err.status` will be used as HTTP response status code.
-> * In `resolver` *Function*, `this.context` refer to the context set by parent controllers' `done` callback (recursively).
+> If you call `fail(err)`, `err.status` will be used as HTTP response status code.
+> 
+> In `exports.view`, `this.context` refer to the parent context.
 
 ```js
 exports.url = '/hello-world';
