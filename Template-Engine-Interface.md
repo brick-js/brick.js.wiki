@@ -9,10 +9,8 @@ Before do this, checkout this list for template engines already supported:
 When initializing Brick.js, the user will set `config.engine` to enable your engine:
 
 ```javascript
-var brk = brickJs({
-    root: path.join(__dirname, 'modules'),
-    engine: <your_engine>
-}); 
+var brk = brickJs({root: path.join(__dirname, 'modules')}); 
+brk.engine('hbs', <your engine>);
 ```
 
 > Note: Type of `<your_engine>` is `Object`, which is initialized using your Lib.
