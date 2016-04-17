@@ -56,7 +56,7 @@ CSS file from all modules are concatenated into the `site.css`.
 Your `client.js`:
 
 ```javascript
-console.log('am logging');
+brk.console.log(brk.module + ' loaded');
 ```
 
 Output JS at `localhost:3000/brick.js/site.js` looks like:
