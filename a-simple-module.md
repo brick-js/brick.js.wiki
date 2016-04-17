@@ -60,7 +60,7 @@ This is a minimal `index.html`:
 In the corresponding `server.js`, you can provide a *mounting URL* and *context resolver*.
 
 * `exports.url` is [Express.js][express] compatible (same as `router.use` and `app.use`)
-* `exports.resolver` will receive [Express.js req][req] to resolve context for `index.html`
+* `exports.view` will receive [Express.js req][req] to resolve context for `index.html`
 
 When the context is ready, `done` is called with your context. When there's an error, fail should be called.
 
