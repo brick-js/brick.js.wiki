@@ -49,7 +49,7 @@ When the context is ready, `done` is called with your context. When there's an e
 
 ```js
 exports.url = '/hello-world';
-exports.resolver = function(req, done, fail){
+exports.view = function(req, done, fail){
     done({somebody: 'World'});
 };
 ```
