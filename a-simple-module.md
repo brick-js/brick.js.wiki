@@ -2,14 +2,15 @@ Brick.js is a fully modular MVC framework, in which *Module* is the basic organi
 
 > A *module* can be a complete page or a page component. *Modules* can [extend or include][brick-hbs] each other.
 
-A *module* consists of:
+A *module* may consists of:
 
-- `index.html`: The html template. Required.
-- `index.css`: Local CSS. Optional.
-- `server.js`: Server controller. Optional.
-- `client.js`: Client JS. Optional.
+- `index.html`: The html template.
+- `index.css`: Local CSS.
+- `server.js`: Server controller.
+- `client.js`: Client JS.
+- and any other files you want
 
-These filenames are configurable in [config.file][path]. Further more, each *module* can include a `package.json`, settings in which will be respected:
+The above entries are configurable in [config.file][path]. Further more, each *module* can include a `package.json`, settings in which will be respected:
 
 ```
 {
