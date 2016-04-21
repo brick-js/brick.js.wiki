@@ -1,8 +1,8 @@
-Brick.js is a fully modular MVC framework, in which *Module* is the basic organization unit.
+Brick.js is a fully modular MVC framework, in which *Brick* is the basic organization unit.
 
-> A *module* can be a complete page or a page component. *Modules* can [extend or include][brick-hbs] each other.
+> A *brick* can be a complete page or a page component. *Bricks* can [extend or include][brick-hbs] each other.
 
-A *module* may consists of:
+A *brick* may consists of:
 
 - `index.html`: The html template.
 - `index.css`: Local CSS.
@@ -10,7 +10,7 @@ A *module* may consists of:
 - `client.js`: Client JS.
 - and any other files you want
 
-The above entries are configurable in [config.file][path]. Further more, each *module* can include a `package.json`, settings in which will be respected:
+The above entries are configurable in [config.file][path]. Further more, each *brick* can include a `package.json`, settings in which will be respected:
 
 ```
 {
@@ -31,14 +31,14 @@ The above entries are configurable in [config.file][path]. Further more, each *m
 }
 ```
 
-Now let's create the first module!
+Now let's create the first brick!
 
 ### Directory Tree
 
 Create a a subdirectory named `hello-world` in the `config.root` directory:
 
 ```
-- modules/
+- bricks/
   |- hello-world/
      |- index.html
      |- server.js
@@ -46,7 +46,7 @@ Create a a subdirectory named `hello-world` in the `config.root` directory:
 
 ### Template File
 
-`index.html` is required for each module. `server.js` is required for modules need a URL. 
+`index.html` is required for each brick. `server.js` is required for bricks need a URL. 
 
 This is a minimal `index.html`:
 
