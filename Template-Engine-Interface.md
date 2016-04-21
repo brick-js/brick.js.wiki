@@ -41,6 +41,10 @@ you'll need `pctrl` to render a partial (sub-module) or layout (also a sub-modul
 * `context`: Context used to render the module.
 * `Promise<String HTML>`: `pctrl` returns a [Promise][promise] which resolves the result `HTML` string.
 
+## Do Modularization
+
+After rendering current brick (before extending the layout brick),
+your engine should request Brick.JS to modularize it.
 `pmodularize` is specified as follows:
 
 `Function(String html) => String modularizedHTML`
