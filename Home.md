@@ -4,7 +4,7 @@ Welcome to the brick.js wiki!
 
 * [What's a brick?](https://github.com/harttle/brick.js/wiki/What's-a-brick%3F)
 * [How to add CSS and client-side JS?](https://github.com/harttle/brick.js/wiki/css-and-js)
-* [How to customize the error page?](https://github.com/harttle/brick.js/wiki/customize-error-page)
+* [How to customize the error page?](https://github.com/brick-js/brick.js/wiki/customize-the-error-page)
 
 ### Make Contributions
 
