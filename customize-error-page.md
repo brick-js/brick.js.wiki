@@ -1,4 +1,4 @@
-Brick.js will catch all errors from module resolvers, including `fail(err)` and `synchronize throw err`.
+Brick.js will catch all errors from brick views, including `fail(err)` and `synchronize throw err`.
 
 The default error page is:
 
@@ -11,7 +11,7 @@ You can override this with a normal *module* named as `error`. Following is a ty
 `server.js`:
 
 ```javascript
-exports.resolver = function(req, done, fail){
+exports.view = function(req, done, fail){
     var err = this.context.error;
     done({
         message: err.message.toUpperCase(),
