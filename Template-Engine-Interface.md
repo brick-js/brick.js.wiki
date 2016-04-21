@@ -20,10 +20,11 @@ brk.engine('hbs', <your engine>);
 Render Method (`<your_engine>.render`) is called when Brick.js need to render a template.
 `<your_engine>.render` is specified as follows:
 
-`Function(String templatePath, Object context, Function pctrl) => Promise<String HTML>`
+`Function(String templatePath, Object context, Function pmodularize, Function pctrl) => Promise<String HTML>`
 
 * `templatePath`: Absolute file path for the template file.
 * `context`: Local context for template rendering.
+* `pmodularize`: Call pmodularize to do modularization, see below.
 * `pctrl`: Sub-module rendering callback, see below.
 * `Promise<String HTML>`: `<your_engine>.render` should return a [Promise][promise] which resolves the result `HTML` string.
 
@@ -39,6 +40,13 @@ you'll need `pctrl` to render a partial (sub-module) or layout (also a sub-modul
 * `moduleName`: The name of the sub-module.
 * `context`: Context used to render the module.
 * `Promise<String HTML>`: `pctrl` returns a [Promise][promise] which resolves the result `HTML` string.
+
+`pmodularize` is specified as follows:
+
+`Function(String html) => String modularizedHTML`
+
+* `html`: The render result for the current brick.
+* `modularizedHTML`: Modularized HTML.
 
 [brick-hbs]: https://github.com/harttle/brick-hbs
 [brick-liquid]: https://github.com/harttle/brick-liquid
