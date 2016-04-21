@@ -2,7 +2,7 @@ Welcome to the brick.js wiki!
 
 ### Usage Guide
 
-* [How to create a simple module?](https://github.com/harttle/brick.js/wiki/a-simple-module)
+* [What's a brick?](https://github.com/harttle/brick.js/wiki/What's-a-brick%3F)
 * [How to add CSS and client-side JS?](https://github.com/harttle/brick.js/wiki/css-and-js)
 * [How to customize the error page?](https://github.com/harttle/brick.js/wiki/customize-error-page)
 
