@@ -6,7 +6,7 @@ The default error page is:
 <pre><code>{{err.stack}}</code></pre>
 ```
 
-You can override this with a normal *module* named as `error`. Following is a typical override:
+You can override this with a normal *brick* named as `error`. Following is a typical override:
 
 `server.js`:
 
