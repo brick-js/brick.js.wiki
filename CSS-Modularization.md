@@ -38,7 +38,8 @@ will be parsed as:
 ```
 
 * For LESS support, see this: <https://github.com/brick-js/brick-less>
-* CSS from all *bricks* will be concatenated into a single file and served at <http://{host}:{port}/104097114116116108101.css>.
+* CSS from all *bricks* will be concatenated into a single file and served at `/104097114116116108101.css`.
+
   > CSS URL can be specified via [`config.static.css.url`](https://github.com/brick-js/brick.js/blob/master/README.md#staticcssurl-staticjsurl)
 
 # Binding to HTML
@@ -65,9 +66,9 @@ will be served as:
 </html>
 ```
 
-> What's the `<script>`? see: <https://github.com/brick-js/brick.js/wiki/JS-Modularization>
+> What's the `<script>`? See: <https://github.com/brick-js/brick.js/wiki/JS-Modularization>
 
-Brick.JS will add class `brk-{id}` (`brk-hello-world`) to the root element (`<html>` for this case) of your HTML.
+Brick.JS will add class `brk-{id}` (`brk-hello-world` for this case) to the root element (`<html>` for this case) of your HTML.
 It's possible for the *bricks* to be nested, for example:
 
 ```html
