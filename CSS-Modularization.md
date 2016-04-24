@@ -1,6 +1,4 @@
-To do modularization, CSS in each *brick* will be prefixed with [*brick* `id`][brick], 
-and applied to corresponding HTML.
-This article explains how Brick.JS modularize your CSS and bind corresponding HTML.
+This article explains how Brick.JS modularize your CSS and apply it to the corresponding DOM.
 
 Consider you have a *brick* ([What's a brick?][brick]) like this:
 
