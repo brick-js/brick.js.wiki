@@ -1,4 +1,4 @@
-This article explains how Brick.JS modularize your CSS and apply it to the corresponding DOM.
+This article explains how Brick.JS modularize your CSS and apply it to the corresponding DOM element.
 
 Consider you have a *brick* ([What's a brick?][brick]) like this:
 
@@ -10,9 +10,9 @@ Consider you have a *brick* ([What's a brick?][brick]) like this:
      |- index.css
 ```
 
-# Prefixing CSS
+## Prefixing CSS
 
-`hello-world/index.css` contains:
+`hello-world/index.css`:
 
 ```css
 body {
@@ -24,7 +24,7 @@ img {
 }
 ```
 
-Above CSS will be parsed as:
+will be parsed as:
 
 ```css
 /* brick: hello-world */
@@ -38,13 +38,12 @@ Above CSS will be parsed as:
 ```
 
 * For LESS support, see this: <https://github.com/brick-js/brick-less>
-* CSS from all *bricks* will be concatenated into a single file and served at </104097114116116108101.css>.
-
-> CSS URL can be specified via [`config.static.css.url`](https://github.com/brick-js/brick.js/blob/master/README.md#staticcssurl-staticjsurl)
+* CSS from all *bricks* will be concatenated into a single file and served at <http://{host}:{port}/104097114116116108101.css>.
+  > CSS URL can be specified via [`config.static.css.url`](https://github.com/brick-js/brick.js/blob/master/README.md#staticcssurl-staticjsurl)
 
 # Binding to HTML
 
-`hello-world/index.html` contains:
+`hello-world/index.html`:
 
 ```html
 <html>
@@ -53,9 +52,9 @@ Above CSS will be parsed as:
 </html>
 ```
 
-This will be served as:
+will be served as:
 
-```
+```html
 <html class="brk-hello-world">
   <head>
     <link type="stylesheet" href='/104097114116116108101.css'>
@@ -71,7 +70,7 @@ This will be served as:
 Brick.JS will add class `brk-{id}` (`brk-hello-world`) to the root element (`<html>` for this case) of your HTML.
 It's possible for the *bricks* to be nested, for example:
 
-```
+```html
 <html class="brk-default">
   <head>
     <link type="stylesheet" href='/104097114116116108101.css'>
