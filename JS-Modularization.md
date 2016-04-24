@@ -1,84 +1,120 @@
-CSS and JS are internally modularized by prefixing (CSS) and scope wrapping (JS). Consider you have a module like this:
+Your client-side JavaScript ([client.js][brick]) will be modularized and concated, and served at `/104097114116116108101.js`
+
+> This URL can be specified via [`config.static.js.url`](https://github.com/brick-js/brick.js/blob/master/README.md#staticcssurl-staticjsurl)
+
+This article explains how does Brick.JS load client-side JS, and how to require another *brick* in client-side JS.
+
+## Isolated client.js
+
+Consider this *brick* ([What's a brick?][brick]):
 
 ```
 - bricks/
   |- hello-world/
      |- index.html
-     |- server.js
-```
-
-> [How to create a brick?][create]
-
-Let's add some CSS and JS!
-
-### Directory Tree
-
-```
-- bricks/
-  |- hello-world/
-     |- index.html
-     |- server.js
-     |- index.css
      |- client.js
 ```
 
-### CSS File
-
-Consider you provide the following `index.css`:
-
-```css
-body {
-  background: #F9F9F9;
-}
-img {
-  width: 36px;
-  border-radius: 18px;
-}
-```
-
-Brick.js will generate and inject CSS to your site like this:
-
-```css
-/* brick: hello-world */
-.brk-hello-world body {
-  background: #F9F9F9;
-}
-.brk-hello-world img {
-  width: 36px;
-  border-radius: 18px;
-}
-```
-
-CSS file from all bricks are concatenated into the `site.css`.
-
-### JS File
-
-Your `client.js`:
+with `client.js` as:
 
 ```javascript
 console.log('am loaded');
 ```
 
-Output JS at `localhost:3000/brick.js/site.js` looks like:
+Your `client.js` will be transformed and served as:
 
-```js
-window.brk.navbar=function(brk){
+```javascript
+CommonJS.register('hello-world', function(require, exports, module){
     console.log('am loaded');
-}
+});
 ```
 
-JS scope for each brick is isolated by function wrappings. Console is override to easier usage, the output should be:
+and be called if there's a DOM element with `.brk-hello-world` class within the current page.
+As you see, your `client.js` is isolated by `function` wrapping.
+
+## Loading corresponding JS for the DOM
+
+For example, your `hellow-world/index.html` contains:
+
+```liquid
+<div>
+  {% include 'nav-bar' %}
+  <p>Main Content</p>
+  {% include 'footer' %}
+</div>
+```
+
+> `include` Tag is provide by [brick-liquid](https://github.com/harttle/brick-liquid).
+
+The above template could be rendered as:
+
+```html
+<div class="brk-hello-world">
+  <div class="brk-nav-bar">...</div>
+  <p>Main Content</p>
+  <div class="brk-footer">...</div>
+</div>
+```
+
+Brick.JS will execute `client.js` from *bricks*: `hello-world`, `nav-bar`, and `footer`.
+
+> Each `client.js` will always be executed once, regardless how many times appeared as a DOM class.
+
+## Require and Exports
+
+Brick.JS implemented CommonJS (Node.js compliant) require/exports mechanism.
+
+### module/require/exports
+
+`module` object contains properties like: 
+
+* `id`: *brick* ID, `hello-world` for example.
+* `children`: Array containing children modules.
+* `parent`: Reference to the initiator, by whom the current `module` is `required` for the first time.
+* `loaded`: `Boolean` indicating whether the current `module` has finished loading.
+* `elements`: root DOM element collection for the current *brick*.
+
+`exports` is a shortcut for `module.exports`, and `require` is used to require another *brick*'s client-side JS.
+
+Brick.JS CommonJS is compliant (almost) with Node.js, documents:
+
+* module: <https://nodejs.org/api/modules.html#modules_the_module_object>
+* require: <https://nodejs.org/api/modules.html#modules_module_require_id>
+* exports: <https://nodejs.org/api/modules.html#modules_module_exports>
+
+### Require Example
+
+Consider *brick* `foo` requires *brick* `bar`:
 
 ```
-[hello-world] am logging
+- bricks/
+  |- foo/
+     |- client.js
+  |- bar/
+     |- client.js
 ```
 
-`brk` contains current brick information. Eg: 
+`foo/client.js`:
 
-* `brk.name === 'helloWorld'` (camel-cased)
-* `brk.console (an elegant console binded to current brick!)
-* `brk.elements === <root elements of current brick>`
+```javascript
+var bar = require('bar');
+bar.log(bar.author);     // 'harttle'
+```
 
-Note: *bricks* can be included multiple times, do `mod.elements` is an array of all the root elements.
+`bar/client.js`:
 
-[create]: https://github.com/brick-js/brick.js/wiki/What's-a-brick%3F
+```javascript
+exports.log = console.log.bind(console);
+exports.author = 'harttle';
+```
+
+And `foo/` is the entry *brick* (Say there's a DOM classed by `.brk-foo`),
+you'll get console output like:
+
+```
+harttle
+```
+
+> Brick.JS CommonJS resolve `require` cycles just like Node.js, see: <https://nodejs.org/api/modules.html#modules_cycles>
+
+[brick]: https://github.com/brick-js/brick.js/wiki/What's-a-brick%3F
