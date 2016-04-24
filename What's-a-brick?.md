@@ -2,7 +2,7 @@ Brick.js is a fully modular MVC framework, in which *Brick* is the basic organiz
 
 > A *brick* can be a complete page or a page component. *Bricks* can [extend or include][brick-hbs] each other.
 
-A *brick* may consists of:
+A *brick* is a directory contains:
 
 - `index.html`: The html template.
 - `index.css`: Local CSS.
@@ -10,10 +10,14 @@ A *brick* may consists of:
 - `client.js`: Client JS.
 - and any other files you want
 
-The above entries are configurable in [config.file][path]. Further more, each *brick* can include a `package.json`, settings in which will be respected:
+> Directory name will be parsed (param-cased) as *brick* `id`, which will be used when included or extended.
+
+HTML/CSS/Server/Client entries and *brick* id can be specified in [config.file][path]. 
+Further more, each *brick* can include a `package.json`, settings in which will be respected (all optional):
 
 ```
 {
+  "name": "hello-world",
   "html": {
     "entry": "htmls/my-html.hbs",
     "engine: "hbs"
