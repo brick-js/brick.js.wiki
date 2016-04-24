@@ -73,14 +73,14 @@ Brick.JS implemented CommonJS (Node.js compliant) require/exports mechanism.
 * `parent`: Reference to the initiator, by whom the current `module` is `required` for the first time.
 * `loaded`: `Boolean` indicating whether the current `module` has finished loading.
 * `elements`: root DOM element collection for the current *brick*.
+* `require` (Aliased to `require`): Load the exports from another *brick* `client.js`.
+* `exports` (Aliased to `exports`): This will be returned when current *brick* is "required", 
 
-`exports` is a shortcut for `module.exports`, and `require` is used to require another *brick*'s client-side JS.
-
-Brick.JS CommonJS is compliant (almost) with Node.js, documents:
-
-* module: <https://nodejs.org/api/modules.html#modules_the_module_object>
-* require: <https://nodejs.org/api/modules.html#modules_module_require_id>
-* exports: <https://nodejs.org/api/modules.html#modules_module_exports>
+> Brick.JS CommonJS is compliant (almost) with Node.js, documents:
+>
+> * module: <https://nodejs.org/api/modules.html#modules_the_module_object>
+> * require: <https://nodejs.org/api/modules.html#modules_module_require_id>
+> * exports: <https://nodejs.org/api/modules.html#modules_module_exports>
 
 ### Require Example
 
