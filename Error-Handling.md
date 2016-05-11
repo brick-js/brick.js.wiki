@@ -1,14 +1,14 @@
-Brick.JS catch errors from [View Controllers](https://github.com/brick-js/brick.js/wiki/Controllers), 
+Brick.JS catch errors from [view controllers](https://github.com/brick-js/brick.js/wiki/Controllers), 
 including `fail(err)` and `throw err` (not for async).
 This article explains:
 
 * How to throw an Error, 
 * How to set HTTP status code when error occurred, and
-* How to customize error page.
+* How to customize the error page.
 
 ## Throw an Error
 
-You can simply throw an error in the View Controller:
+To do this, you can simply throw an error within the view controller:
 
 ```javascript
 exports.view = function(req, done, fail){
@@ -16,7 +16,7 @@ exports.view = function(req, done, fail){
 };
 ```
 
-`fail()` should be called if the Error is generated asynchronously:
+But `fail()` shall be called if the `Error` is generated asynchronously:
 
 ```javascript
 exports.view = function(req, done, fail){
@@ -38,7 +38,7 @@ exports.view = function(req, done, fail){
 };
 ```
 
-If no `status` set, Brick.JS will set status code as 500.
+If no `status` set, Brick.JS will set status code to 500.
 
 ## Customize Error Page
 
@@ -56,6 +56,7 @@ A typical `error` brick looks like:
 ```javascript
 exports.view = function(req, done, fail){
     var err = this.context.error;
+    console.error(err);
     done({
         message: err.message.toUpperCase(),
         stack: err.stack
