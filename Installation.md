@@ -1,6 +1,9 @@
-Brick.JS is a Web Application Framework built on [Node.js][nodejs].
-You'll need install [Node.js][nodejs], [brick.js][brick.js], 
-and [brick-asset][brick-asset] which provide static assets generation.
+Brick.JS is a Web Application Framework built on [Node.js][nodejs],
+intended to be used along with [Express][express].
+[brick.js][brick.js] depends on [Express][express] and [brick-asset][brick-asset].
+
+* [Express][express] is a minimal, unopinionated web framework for Node.js,
+* [brick-asset][brick-asset] is a command-line tool, which provides static assets generation for Brick.JS sites.
 
 ## Node.js
 
@@ -38,12 +41,13 @@ Hit Enter to accept default.
 Install `brick.js` in your `myapp/` directory:
 
 ```bash
-npm install brick.js --save
+npm install brick.js express --save
 ```
 
-Now your `myapp/package.json` should contain a line like this:
+Now your `myapp/package.json` should contain "express" and "brick.js:
 
 ```
+"express": "x.x.x",
 "brick.js": "x.x.x"
 ```
 
@@ -64,5 +68,6 @@ brick-asset --version
 ```
 
 [nodejs]: https://nodejs.org/
+[express]: http://expressjs.com/
 [brick.js]: https://github.com/brick-js/brick.js
 [brick-asset]: https://github.com/brick-js/brick-asset
