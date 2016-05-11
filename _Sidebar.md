@@ -14,7 +14,6 @@
 
 [[Gulp Building]]
 
-[[Contribution Guide]]
 
 ### Reference
 
