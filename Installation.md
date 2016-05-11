@@ -38,18 +38,14 @@ Hit Enter to accept default.
 
 ## Install Brick.JS
 
-Install `brick.js` with `express` in your `myapp/` directory:
+`brick.js` is intended to work with `express`, and typically you'll need a template engine.
+Now Install these packages in your `myapp/` directory:
 
 ```bash
-npm install brick.js express --save
+npm install brick.js express brick-liquid --save
 ```
 
-Now your `myapp/package.json` should contain "express" and "brick.js:
-
-```
-"express": "x.x.x",
-"brick.js": "x.x.x"
-```
+> [brick-liquid][brick-liquid] is a Liquid template engine for Brick.js.
 
 ## Install Brick-Asset
 
@@ -71,3 +67,4 @@ brick-asset --version
 [express]: http://expressjs.com/
 [brick.js]: https://github.com/brick-js/brick.js
 [brick-asset]: https://github.com/brick-js/brick-asset
+[brick-liquid]: https://github.com/brick-js/brick-liquid
