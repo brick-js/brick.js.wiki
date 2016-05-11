@@ -1,0 +1,75 @@
+Brick.JS catch errors from [View Controllers](https://github.com/brick-js/brick.js/wiki/Controllers), 
+including `fail(err)` and `throw err` (not for async).
+This article explains:
+
+* How to throw an Error, 
+* How to set HTTP status code when error occurred, and
+* How to customize error page.
+
+## Throw an Error
+
+You can simply throw an error in the View Controller:
+
+```javascript
+exports.view = function(req, done, fail){
+  throw(new Error('some bad thing happened'));
+};
+```
+
+`fail()` should be called if the Error is generated asynchronously:
+
+```javascript
+exports.view = function(req, done, fail){
+  Promise.resolve(sth)
+    .then(done)
+    .catch(fail);
+};
+```
+
+## Status Code
+
+In order to set HTTP status code, set `Error.status` before throw.
+
+```javascript
+exports.view = function(req, done, fail){
+  var e = new Error('some bad thing happened');
+  e.status = 404;
+  fail(e);
+};
+```
+
+If no `status` set, Brick.JS will set status code as 500.
+
+## Customize Error Page
+
+Brick.JS provides a default error page:
+
+```html
+<pre><code>{{err.stack}}</code></pre>
+```
+
+You can override this by creating a normal *brick* named `"error"`. 
+A typical `error` brick looks like:
+
+`server.js`:
+
+```javascript
+exports.view = function(req, done, fail){
+    var err = this.context.error;
+    done({
+        message: err.message.toUpperCase(),
+        stack: err.stack
+    });
+}
+```
+
+> `this.context` is inherited from parent (previous) context, see: [[Controllers]].
+
+`view.html`:
+
+```html
+<h2>{{message}}</h2>
+<pre><code>{{stack}}</code></pre>
+```
+
+You are free to include different Template partials according to `err.status`.
