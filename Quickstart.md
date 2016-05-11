@@ -3,10 +3,11 @@ It assumes Brick.JS installed. If you do not, head to [[Installation]].
 
 ## App Entry
 
-In [[Installation]], you created a directory `myapp/` holding your project.
-Now create an application entry `index.js` in `myapp/` directory:
+In the previous article [[Installation]], you have created a directory `myapp/` holding your project.
+Now we'll create an application entry `index.js` in `myapp/` directory:
 
 ```javascript
+// file: myapp/index.js
 var express = require('express');
 var brickJs = require('brick.js');
 var Liquid = require('brick-liquid');
