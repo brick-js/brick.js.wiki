@@ -1,6 +1,5 @@
 This article gives a minimal web-app in Brick.JS.
-
-> It assumes Brick.JS installed. If you do not, head to [[Installation]].
+It assumes Brick.JS installed. If you do not, head to [[Installation]].
 
 ## App Entry
 
