@@ -1,13 +1,33 @@
-Welcome to the brick.js wiki!
+Welcome to the Brick.JS wiki! Scalable Web Development, One Brick at a Time!
 
-### Usage Guide
+Brick.JS is a HMVC style Web Application Framework built on Node.js, with features including:
 
-* [What's a brick?](https://github.com/harttle/brick.js/wiki/What's-a-brick%3F)
-* [How does Brick.JS modularize your CSS?](https://github.com/brick-js/brick.js/wiki/CSS-Modularization)
-* [How to write client-side JS?](https://github.com/brick-js/brick.js/wiki/JS-Modularization)
-* [How to customize the error page?](https://github.com/brick-js/brick.js/wiki/customize-the-error-page)
+* CommonJS environment for browser-side JavaScript.
+* Template partials are associated with controllers.
+* Automatic CSS modularization.
+
+### About This Documentation
+
+This documentation is divided into different parts. 
+I recommend that you get started with [[Installation]] and then head over to the [[Quickstart]],
+which is followed by several more detailed tutorials.
+
+For more detailed usage and internals of Brick.JS, 
+check out the API documentation.
+
+Brick.JS adopts micro-core architecture, many features are provided via outer packages.
+Their documents are listed as following:
+
+* Brick-Asset: <https://github.com/brick-js/brick-asset>
+* Express: <http://expressjs.com/en/4x/api.html>
+* Brick-Less: <https://github.com/brick-js/brick-less>
+* Brick-Liquid: <https://github.com/brick-js/brick-liquid>
+* Brick-Hbs: <https://github.com/brick-js/brick-hbs>
 
 ### Make Contributions
 
-Brick.js is designed to support multiple template engines. Checkout this article to contribute an template engine:
-[Template Engine Interface](https://github.com/harttle/brick.js/wiki/Template-Engine-Interface)
+Brick.js is designed to support multiple template engines, and CSS/JS processors.
+All contributions are welcomed. 
+
+* For template engines, checkout [[Template Engine Interface]]. 
+* For CSS/JS processors, checkout [[CSS/JS Processor Interface]].
