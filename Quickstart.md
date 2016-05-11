@@ -3,7 +3,8 @@ It assumes Brick.JS installed. If you do not, head to [[Installation]].
 
 ## App Entry
 
-Create your application entry `index.js` with:
+In [[Installation]], you created a directory `myapp/` holding your project.
+Now create an application entry `index.js` in `myapp/` directory:
 
 ```javascript
 var express = require('express');
