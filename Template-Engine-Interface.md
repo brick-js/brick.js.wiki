@@ -10,7 +10,7 @@ When initializing Brick.js, the user will set `config.engine` to enable your eng
 
 ```javascript
 var brk = brickJs({root: path.join(__dirname, 'modules')}); 
-brk.engine('hbs', <your engine>);
+brk.engine('.hbs', <your engine>);
 ```
 
 > Note: Type of `<your_engine>` is `Object`, which is initialized using your Lib.
