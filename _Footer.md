@@ -1,1 +1,1 @@
-Copyright © 2016 Brick.JS, Harttle and other contributors.
+Copyright © 2016 Harttle
