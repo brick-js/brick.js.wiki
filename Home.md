@@ -1,4 +1,4 @@
-Welcome to the Brick.JS wiki! Scalable Web Development, One Brick at a Time!
+> Welcome to the Brick.JS wiki! Scalable Web Development, One Brick at a Time!
 
 Brick.JS is a HMVC style Web Application Framework built on Node.js, with features including:
 
@@ -10,9 +10,7 @@ Brick.JS is a HMVC style Web Application Framework built on Node.js, with featur
 
 This documentation is divided into different parts. 
 I recommend that you get started with [[Installation]] and then head over to the [[Quickstart]],
-which is followed by several more detailed tutorials.
-
-For more detailed usage and internals of Brick.JS, 
+which is followed by several more detailed tutorials. For more detailed usage and internals of Brick.JS, 
 check out the API documentation.
 
 Brick.JS adopts micro-core architecture, many features are provided via outer packages.
