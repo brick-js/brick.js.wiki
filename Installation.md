@@ -38,7 +38,7 @@ Hit Enter to accept default.
 
 ## Install Brick.JS
 
-Install `brick.js` in your `myapp/` directory:
+Install `brick.js` with `express` in your `myapp/` directory:
 
 ```bash
 npm install brick.js express --save
