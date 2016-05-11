@@ -15,7 +15,7 @@ exports.view = function(req, done, fail){
 
 ## URL
 
-The `exports.url` can be any URL format [Express Router][express-router] accepts.
+The `exports.url` can be any URL format that [Express Router][express-router] accepts.
 Besides String, `exports.url` could be an Array, Parameter Capture, and Regular Expressions:
 
 ```javascript
