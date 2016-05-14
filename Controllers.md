@@ -36,8 +36,7 @@ and finally resolve template context for `view.html`.
 
 ### this
 
-`this` within View Function refers to the current module. 
-`this.context` can be useful, it refers to the parent context (see below).
+`this` within View Function refers to the parent context (see below).
 
 ### req
 
