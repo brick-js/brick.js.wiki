@@ -51,11 +51,12 @@ Brick.JS provides a default error page:
 You can override this by creating a normal *brick* named `"error"`.
 A typical `error` brick looks like:
 
-`server.js`:
+`router.js`:
 
 ```javascript
-exports.get = function(req, done, fail){
+exports.get = function(req, done, fail, res){
     var err = this.error;
+    res.status(err.status || 500);
     console.error(err);
     done({
         message: err.message.toUpperCase(),
