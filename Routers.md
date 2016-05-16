@@ -112,25 +112,25 @@ function(req, done, fail){
 
 ## POST Function
 
-Type: <Function>
+Type: `<Function>`
 
-Default: (req, done, fail) => done()
+Default: `(req, done, fail) => done()`
 
 Same as GET Function, while POST Function (`exports.post`) will be called when `POST` `url` is requested.
 
-## PUT Function
+## `PUT Function`
 
 Type: <Function>
 
-Default: (req, done, fail) => done()
+Default: `(req, done, fail) => done()`
 
 Same as GET Function, while PUT Function (`exports.put`) will be called when `POST` `url` is requested.
 
 ## DELETE Function
 
-Type: <Function>
+Type: `<Function>`
 
-Default: (req, done, fail) => done()
+Default: `(req, done, fail) => done()`
 
 Same as GET Function, while DELETE Function (`exports.delete`) will be called when `DELETE` `url` is requested.
 
