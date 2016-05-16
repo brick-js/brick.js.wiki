@@ -12,8 +12,6 @@
 
 [[Error Handling]]
 
-[[Gulp Building]]
-
 
 ### API Reference
 
