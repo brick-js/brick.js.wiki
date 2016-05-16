@@ -11,7 +11,7 @@ This article explains:
 To do this, you can simply throw an error within the view controller:
 
 ```javascript
-exports.post = function(req, done, fail){
+exports.post = function(req, done, fail, res){
   throw(new Error('some bad thing happened'));
 };
 ```
@@ -19,7 +19,7 @@ exports.post = function(req, done, fail){
 But `fail()` shall be called if the `Error` is generated asynchronously:
 
 ```javascript
-exports.post = function(req, done, fail){
+exports.post = function(req, done, fail, res){
   Promise.resolve(sth)
     .then(done)
     .catch(fail);
@@ -31,7 +31,7 @@ exports.post = function(req, done, fail){
 In order to set HTTP status code, set `Error.status` before throw.
 
 ```javascript
-exports.post = function(req, done, fail){
+exports.post = function(req, done, fail, res){
   var e = new Error('some bad thing happened');
   e.status = 404;
   fail(e);
@@ -66,8 +66,8 @@ exports.get = function(req, done, fail, res){
 ```
 
 > `exports.get` will always be called regardless the entry METHOD of current HTTP request.
-
-`this` refers to current context, see: [[Controllers]].
+> 
+> `this` refers to current context, see: [[Controllers]].
 
 
 `view.html`:
