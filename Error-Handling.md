@@ -11,7 +11,7 @@ This article explains:
 To do this, you can simply throw an error within the view controller:
 
 ```javascript
-exports.view = function(req, done, fail){
+exports.post = function(req, done, fail){
   throw(new Error('some bad thing happened'));
 };
 ```
@@ -19,7 +19,7 @@ exports.view = function(req, done, fail){
 But `fail()` shall be called if the `Error` is generated asynchronously:
 
 ```javascript
-exports.view = function(req, done, fail){
+exports.post = function(req, done, fail){
   Promise.resolve(sth)
     .then(done)
     .catch(fail);
@@ -31,7 +31,7 @@ exports.view = function(req, done, fail){
 In order to set HTTP status code, set `Error.status` before throw.
 
 ```javascript
-exports.view = function(req, done, fail){
+exports.post = function(req, done, fail){
   var e = new Error('some bad thing happened');
   e.status = 404;
   fail(e);
@@ -48,14 +48,14 @@ Brick.JS provides a default error page:
 <pre><code>{{err.stack}}</code></pre>
 ```
 
-You can override this by creating a normal *brick* named `"error"`. 
+You can override this by creating a normal *brick* named `"error"`.
 A typical `error` brick looks like:
 
 `server.js`:
 
 ```javascript
-exports.view = function(req, done, fail){
-    var err = this.context.error;
+exports.get = function(req, done, fail){
+    var err = this.error;
     console.error(err);
     done({
         message: err.message.toUpperCase(),
@@ -64,7 +64,10 @@ exports.view = function(req, done, fail){
 }
 ```
 
-> `this.context` is inherited from parent (previous) context, see: [[Controllers]].
+> `exports.get` will always be called regardless the entry METHOD of current HTTP request.
+
+`this` refers to current context, see: [[Controllers]].
+
 
 `view.html`:
 
