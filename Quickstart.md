@@ -45,12 +45,12 @@ cd bricks && mkdir hello-world
 
 ## Controller
 
-Create a controller file `hello-world/server.js` for your brick:
+Create a controller file `hello-world/router.js` for your brick:
 
 ```bash
-// file: myapp/bricks/hello-world/server.js
+// file: myapp/bricks/hello-world/router.js
 exports.url = '/';
-exports.view = function(req, done, fail){
+exports.get = function(req, done, fail, res){
     done({
         title: 'Hello World',
         content: 'This is my first brick!'
@@ -59,9 +59,9 @@ exports.view = function(req, done, fail){
 ```
 
 * `exports.url` indicates Brick.JS to run `hello-world` when '/' is requested.
-* `exports.view` declares a controller to resolve template context via `done` callback.
+* `exports.get` declares a controller to resolve template context via `done` callback.
 
-> Controller filename is configurable via `config.server`, see: <https://github.com/brick-js/brick.js#server>
+> Controller filename is configurable via `config.router`, see: <https://github.com/brick-js/brick.js#router>
 > 
 > For more information about Brick.JS Controllers, see: [[Controllers]]
 
@@ -91,7 +91,7 @@ Now your working directory should like this:
 myapp
 ├── bricks
 │   └── hello-world
-│       ├── server.js
+│       ├── router.js
 │       └── view.html
 ├── index.js
 └── package.json
