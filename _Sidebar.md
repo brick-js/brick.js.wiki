@@ -17,7 +17,7 @@
 
 ### API Reference
 
-[[Controllers]]
+[[Routers]]
 
 [[CSS Widgetization]]
 
