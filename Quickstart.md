@@ -43,9 +43,9 @@ Make a directory named `hello-world`, which will hold your first brick:
 cd bricks && mkdir hello-world
 ```
 
-## Controller
+## Router
 
-Create a controller file `hello-world/router.js` for your brick:
+Create a router file `hello-world/router.js` for your brick:
 
 ```bash
 // file: myapp/bricks/hello-world/router.js
@@ -59,11 +59,11 @@ exports.get = function(req, done, fail, res){
 ```
 
 * `exports.url` indicates Brick.JS to run `hello-world` when '/' is requested.
-* `exports.get` declares a controller to resolve template context via `done` callback.
+* `exports.get` declares a GET router to resolve template context via `done` callback.
 
-> Controller filename is configurable via `config.router`, see: <https://github.com/brick-js/brick.js#router>
+> Router filename is configurable via `config.router`, see: <https://github.com/brick-js/brick.js#router>
 > 
-> For more information about Brick.JS Controllers, see: [[Controllers]]
+> For more information about Brick.JS Routers, see: [[Routers]]
 
 ## Template
 
