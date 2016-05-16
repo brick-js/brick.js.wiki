@@ -28,7 +28,7 @@ exports.delete = function(req, done, fail, res){
 };
 ```
 
-## url
+## URL
 
 Type: `<String>` or `<RegExp>` or `<Array>`
 
@@ -47,7 +47,7 @@ Captured params are accessible via `req.param()` and `req.params`, see: <http://
 
 > Internally, Brick.JS use [Express][express] for routing.
 
-## get
+## GET Function
 
 Type: `<Function>`
 
@@ -110,7 +110,7 @@ function(req, done, fail){
 }
 ```
 
-## post
+## POST Function
 
 Type: <Function>
 
@@ -118,7 +118,7 @@ Default: (req, done, fail) => done()
 
 Same as GET Function, while POST Function (`exports.post`) will be called when `POST` `url` is requested.
 
-## put
+## PUT Function
 
 Type: <Function>
 
@@ -126,7 +126,7 @@ Default: (req, done, fail) => done()
 
 Same as GET Function, while PUT Function (`exports.put`) will be called when `POST` `url` is requested.
 
-## delete
+## DELETE Function
 
 Type: <Function>
 
