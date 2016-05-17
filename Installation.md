@@ -63,6 +63,10 @@ Check your `brick-asset` installation:
 brick-asset --version
 ```
 
+## Source Code 
+
+<https://github.com/brick-js/brick.js/tree/master/examples/installation>
+
 [nodejs]: https://nodejs.org/
 [express]: http://expressjs.com/
 [brick.js]: https://github.com/brick-js/brick.js
