@@ -17,7 +17,7 @@
 
 ### API Reference
 
-[[Routers]]
+[[REST Routers]]
 
 [[CSS Widgetization]]
 
