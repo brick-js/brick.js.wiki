@@ -63,7 +63,7 @@ exports.get = function(req, done, fail, res){
 
 > Router filename is configurable via `config.router`, see: <https://github.com/brick-js/brick.js#router>
 > 
-> For more information about Brick.JS Routers, see: [[Routers]]
+> For more information about Brick.JS Routers, see: [[REST Routers]]
 
 ## Template
 
