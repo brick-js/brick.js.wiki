@@ -1,5 +1,12 @@
-[Brick.JS][brick.js] takes care of the Stylesheets and JavaScripts defined within a *brick*.
-Site CSS/JS should be generated before the App start. This article presents:
+[Brick.JS][brick.js] guarantees that stylesheets from one brick will **NEVER** be conflict with stylesheets from another.
+And client-side JavaScripts from all bricks will always be isolated and loaded correctly.
+
+Brick-scoped Stylesheets can be simply written as normal within a brick directory, 
+and [Brick.JS][brick.js] will do the rest. 
+
+> [[CSS Widgetization]] and [[Client-Side CommonJS]] explains how [Brick.JS][brick.js] take care of your Stylesheets/JavaScripts.
+
+This article presents:
 
 1. how to organize CSS/JS files for your brick, and
 2. how to generate site CSS/JS from brick CSS/JSs
@@ -28,8 +35,6 @@ myapp
             |─ foo.js
             └─ bar.js
 ```
-
-[[CSS Widgetization]] and [[Client-Side CommonJS]] explains how [Brick.JS][brick.js] concat your Stylesheets/JavaScripts.
 
 > Brick.JS also support LESS file with `.less` suffix, such as: `style.less`, `style/*.less`.
 >
@@ -66,6 +71,8 @@ The generated CSS/JS should be imported into your HTML template manually. For ex
 </html>
 ```
 
+> Site CSS/JS should always be generated before the App start, 
+> there's a sample gulp task to automate this: <https://github.com/brick-js/brick-asset#gulp-task>
 ## Source Code
 
 <https://github.com/brick-js/brick.js/tree/master/examples/static-resources>
