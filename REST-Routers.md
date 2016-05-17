@@ -1,7 +1,7 @@
-> This article provides all you want about Brick.JS Routers.
+> This article provides all you want about Brick.JS REST Routers.
 
-Brick.JS Routers defines the routing URL and view function for the brick.
-The Default Router File is `router.js` within each brick.
+Brick.JS REST Routers defines the routing URL and view function for the brick.
+The Default REST Router File is `router.js` within each brick.
 The filename is configurable via `config.server`, see: <https://github.com/brick-js/brick.js#server>
 
 Below is a simple router file:
@@ -47,7 +47,7 @@ Captured params are accessible via `req.param()` and `req.params`, see: <http://
 
 > Internally, Brick.JS use [Express][express] for routing.
 
-## GET Function
+## GET Router
 
 Type: `<Function>`
 
@@ -110,7 +110,7 @@ function(req, done, fail){
 }
 ```
 
-## POST Function
+## POST Router
 
 Type: `<Function>`
 
@@ -118,7 +118,7 @@ Default: `(req, done, fail) => done()`
 
 Same as GET Function, while POST Function (`exports.post`) will be called when `POST` `url` is requested.
 
-## `PUT Function`
+## PUT Router
 
 Type: <Function>
 
@@ -126,7 +126,7 @@ Default: `(req, done, fail) => done()`
 
 Same as GET Function, while PUT Function (`exports.put`) will be called when `POST` `url` is requested.
 
-## DELETE Function
+## DELETE Router
 
 Type: `<Function>`
 
