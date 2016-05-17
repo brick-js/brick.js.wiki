@@ -7,7 +7,8 @@ Site CSS/JS should be generated before the App start. This article presents:
 ## Brick CSS/JS Organization
 
 Stylesheet files with names like `style.css`, `style/*.css` will be recognized by Brick.JS. 
-Brick.JS also support LESS file with `.less` suffix, such as: `style.less`, `style/*.less`.
+
+> Brick.JS also support LESS file with `.less` suffix, such as: `style.less`, `style/*.less`.
 
 JavaScript files with names like `client.js`, `client/*.js` will be recognized by Brick.JS.
 
