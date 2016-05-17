@@ -3,7 +3,6 @@ which contains modularized CSS and JS from all bricks.
 
 > See: [[Static Resources]].
 
-Brick-scoped Stylesheets can be simply written as normal within a brick directory, and Brick.JS will do the rest. 
 This article explains how `brick-asset` modularize your stylesheets,
 and apply it to the corresponding DOM element.
 
