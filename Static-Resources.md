@@ -6,11 +6,8 @@ Site CSS/JS should be generated before the App start. This article presents:
 
 ## Brick CSS/JS Organization
 
-Stylesheet files with names like `style.css`, `style/*.css` will be recognized by Brick.JS. 
-
-> Brick.JS also support LESS file with `.less` suffix, such as: `style.less`, `style/*.less`.
-
-JavaScript files with names like `client.js`, `client/*.js` will be recognized by Brick.JS.
+* Stylesheet files with names like `style.css`, `style/*.css` will be recognized by Brick.JS. 
+* JavaScript files with names like `client.js`, `client/*.js` will be recognized by Brick.JS.
 
 ```
 myapp
@@ -34,6 +31,8 @@ myapp
 
 [[CSS Widgetization]] and [[Client-Side CommonJS]] explains how [Brick.JS][brick.js] concat your Stylesheets/JavaScripts.
 
+> Brick.JS also support LESS file with `.less` suffix, such as: `style.less`, `style/*.less`.
+>
 > Sass is not supported currently, see [[CSS/JS Processor Interface]] for a contribution guide.
 
 ## Site CSS/JS Generation
@@ -66,6 +65,10 @@ The generated CSS/JS should be imported into your HTML template manually. For ex
 </body>
 </html>
 ```
+
+## Source Code
+
+<https://github.com/brick-js/brick.js/tree/master/examples/static-resources>
 
 [brick.js]: https://github.com/brick-js/brick.js
 [brick-asset.npm]: https://www.npmjs.com/package/brick-asset
