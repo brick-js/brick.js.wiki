@@ -100,7 +100,7 @@ Brick.JS CommonJS is compliant (almost) with Node.js, see:
 * require: <https://nodejs.org/api/modules.html#modules_module_require_id>
 * exports: <https://nodejs.org/api/modules.html#modules_module_exports>
 
-## Example
+## Require Demo
 
 Consider *brick* `foo` requires *brick* `bar`:
 
@@ -134,6 +134,40 @@ harttle
 ```
 
 > Brick.JS CommonJS handle `require` cycles exactly like Node.js, see: <https://nodejs.org/api/modules.html#modules_cycles>
+
+## Client Folder
+
+It's possible for one brick to contain multiple CommonJS Modules by creating a `client/` folder instead of `client.js`.
+
+* `client/index.js` and `client.js` are called **Entry Files**, 
+entry files will produce CommonJS modules named by `"<Brick-ID>"`.
+* other files within `client/` are called **None Entry Files**, each of them will also produce a CommonJS module named by `"<Brick-ID/File-Name>"`.
+
+For example:
+
+```
+loggin-demo/
+   ├── view.html
+   └── client/
+       |─ index.js
+       └─ logging.js
+```
+
+With file contents:
+
+```javascript
+// file: client/index.js
+var debug = require('logging-demo/logging');
+debug('xxx', module.elements);
+
+// file: client/logging.js
+function logging(){
+    console.log.apply(console, arguments);
+}
+module.exports = logging;
+```
+
+> Deep folders are supported, say `logging-demo/client/foo/bar.js` will produce a module named `"logging-demo/foo/bar"`.
 
 [brick]: https://github.com/brick-js/brick.js/wiki/What's-a-brick%3F
 [brick-asset]: https://github.com/brick-js/brick-asset
