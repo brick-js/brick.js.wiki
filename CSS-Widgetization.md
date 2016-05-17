@@ -105,7 +105,7 @@ hello-world/
 
 With file contents:
 
-```css
+```less
 // file: style/index.css
 &{
   background: #f5f5f5;
