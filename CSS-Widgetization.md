@@ -134,5 +134,7 @@ The generated `public/site.css` will contain:
 }
 ```
 
+> Deep folders are supported, say `hello-world/style/foo/bar.less` will be prefixed with `.brk-hello-world .foo .bar`.
+
 [brick-asset]: https://github.com/brick-js/brick-asset
 [brick]: https://github.com/brick-js/brick.js/wiki/What's-a-brick%3F
