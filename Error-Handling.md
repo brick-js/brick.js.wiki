@@ -1,4 +1,4 @@
-Brick.JS catch errors from [view controllers](https://github.com/brick-js/brick.js/wiki/Controllers), 
+Brick.JS catch errors from [REST routers](https://github.com/brick-js/brick.js/wiki/Routers), 
 including `fail(err)` and `throw err` (not for async).
 This article explains:
 
@@ -8,7 +8,7 @@ This article explains:
 
 ## Throw an Error
 
-To do this, you can simply throw an error within the view controller:
+To do this, you can simply throw an error within any of the REST routers:
 
 ```javascript
 exports.post = function(req, done, fail, res){
@@ -33,7 +33,7 @@ In order to set HTTP status code, set `Error.status` before throw.
 ```javascript
 exports.post = function(req, done, fail, res){
   var e = new Error('some bad thing happened');
-  e.status = 404;
+  e.status = 400;
   fail(e);
 };
 ```
@@ -67,7 +67,7 @@ exports.get = function(req, done, fail, res){
 
 > `exports.get` will always be called regardless the entry METHOD of current HTTP request.
 > 
-> `this` refers to current context, see: [[Controllers]].
+> `this` refers to current context, see: [[Routers]].
 
 
 `view.html`:
