@@ -1,27 +1,41 @@
 [Brick.JS][brick.js] takes care of the Stylesheets and JavaScripts defined within a *brick*.
-See [[CSS Widgetization]] and [[Client-Side CommonJS]].
-This article presents how to generate these Static Resources in [Brick.JS][brick.js].
+Site CSS/JS should be generated before the App start. This article presents:
 
-There are generally 2 ways to do this:
+1. how to organize CSS/JS files for your brick, and
+2. how to generate site CSS/JS from brick CSS/JSs
 
-1. Call [`brick-asset`][brick-asset.npm] via Command Line Interface.
-2. Call [`brick-asset`][brick-asset.npm] programmatically.
+## Brick CSS/JS Organization
 
-The generated CSS and JS should be linked into your HTML template manually. For example:
+Stylesheet files with names like `style.css`, `style/*.css` will be recognized by Brick.JS. 
+Brick.JS also support LESS file with `.less` suffix, such as: `style.less`, `style/*.less`.
 
-```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <link rel="stylesheet" href="/site.css">
-</head>
-<body>
-  <script src="/site.js"></script>
-</body>
-</html>
+JavaScript files with names like `client.js`, `client/*.js` will be recognized by Brick.JS.
+
+```
+myapp
+├── public/
+└── bricks/
+    ├── hello-world/
+    |   ├── view.html
+    |   ├── style/
+    |   |   |─ index.css
+    |   |   |─ footer.less
+    |   |   └─ banner.less
+    |   └── client.js
+    └── user-panel/
+        ├── view.html
+        ├── style.css
+        └── client/
+            |─ index.js
+            |─ foo.js
+            └─ bar.js
 ```
 
-## Command Line Tool
+[[CSS Widgetization]] and [[Client-Side CommonJS]] explains how [Brick.JS][brick.js] concat your Stylesheets/JavaScripts.
+
+> Sass is not supported currently, see [[CSS/JS Processor Interface]] for a contribution guide.
+
+## Site CSS/JS Generation
 
 Install [brick-asset][brick-asset.npm] globally:
 
@@ -35,44 +49,22 @@ Generate `./public/site.js` and `./public/site.css`:
 brick-asset all
 ```
 
+> `brick-asset` can be called programmatically, or as a Gulp Task. 
 > For details, see: <https://github.com/brick-js/brick-asset>
 
-## Programmatically
+The generated CSS/JS should be imported into your HTML template manually. For example:
 
-```javascript
-var asset = require('brick-asset');
-var promise = asset.src('./bricks');
-promise
-  .then(function(){
-    asset.js().then(src => console.log(src));
-    asset.css().then(src => console.log(src));
-  });
-```
-
-> For details, see: <https://github.com/brick-js/brick-asset>
-
-## Gulp Task
-
-Here's a [Gulp][gulp] file generating `public/site.css` and `public/site.js`:
-
-```javascript
-var asset = require('brick-asset');
-
-gulp.task('js', function() {
-    return asset.src('./bricks')
-        .then(x => asset.js())
-        .then(css => file('site.js', css, {src: true})
-            .pipe(gulp.dest('public')));
-});
-
-gulp.task('css', function() {
-    return asset.src('./bricks')
-        .then(x => asset.css())
-        .then(css => file('site.css', css, {src: true})
-            .pipe(gulp.dest('public')));
-});
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="/site.css">
+</head>
+<body>
+  <script src="/site.js"></script>
+</body>
+</html>
 ```
 
 [brick.js]: https://github.com/brick-js/brick.js
 [brick-asset.npm]: https://www.npmjs.com/package/brick-asset
-[gulp]: http://gulpjs.com/
