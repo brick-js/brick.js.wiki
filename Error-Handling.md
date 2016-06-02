@@ -67,7 +67,7 @@ exports.get = function(req, done, fail, res){
 
 > `exports.get` will always be called regardless the entry METHOD of current HTTP request.
 > 
-> `this` refers to current context, see: [[Routers]].
+> `this` refers to current context, see: [[REST Routers]].
 
 
 `view.html`:
