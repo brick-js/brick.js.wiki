@@ -76,9 +76,12 @@ In Liquid, `{% for %}` is used to iterate within an array:
 
 ```liquid
   <h1>{{title}}</h1>
+
   {% for user in users %}
+
     <h2>{{user.name}}</h2>   
     <p>{{user.gender}}</p>
+
   {% endfor %}
 ```
 
@@ -86,8 +89,10 @@ This will be rendered as:
 
 ```html
   <h1>Hello World</h1>
+
   <h2>Alice</h2>   
   <p>0</p>
+
   <h2>Bob</h2>   
   <p>1</p>
 ```
@@ -99,7 +104,9 @@ For example, we need to output `"Male"` for `user.gender==1`, and `"female"` for
 
 ```liquid
   {% for user in users %}
+
     <h2>{{user.name}}</h2>   
+
     <p>
     {% if user.gender == 1 %}
       Male
@@ -107,6 +114,7 @@ For example, we need to output `"Male"` for `user.gender==1`, and `"female"` for
       Female
     {% endif %}
     </p>
+
   {% endfor %}
 ```
 
@@ -115,6 +123,7 @@ The rendered HTML:
 ```html
 <h2>Alice</h2>
 <p>Female</p>
+
 <h2>Bob</h2>
 <p>Male</p>
 ```
@@ -145,8 +154,10 @@ We can apply `date` filter to `user.birthday`:
 
 ```liquid
   {% for user in users %}
+
     <h2>{{user.name}}</h2>   
     <p>{{user.birthday | date: '%Y-%m-%d'}}</p>
+
   {% endfor %}
 ```
 
@@ -175,7 +186,7 @@ Now it's time to implement the `gender` filter!
 Before you register the `liquid` engine to the `brk` instance,
 you're allowed to register custom filters to the `liquid` instance:
 
-```
+```javascript
 // file: index.js
 var liquid = new Liquid();
 
@@ -192,8 +203,10 @@ Then we make use of the `gender` filter within the `view.html`:
 
 ```liquid
   {% for user in users %}
+
     <h2>{{user.name}}</h2>   
     <p>{{user.gender | gender}}</p>
+
   {% endfor %}
 ```
 
@@ -202,6 +215,7 @@ The rendered HTML:
 ```html
 <h2>Alice</h2>
 <p>Female</p>
+
 <h2>Bob</h2>
 <p>Male</p>
 ```
@@ -212,7 +226,7 @@ For more `brick-liquid` usage, see the [brick-liquid Documentation][brick-liquid
 
 It's possible to use different engines according to file extention in [Brick.JS][brick.js]:
 
-```
+```javascript
 var Liquid = require('brick-liquid');
 var Hbs = require('brick-hbs');
 
