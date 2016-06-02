@@ -73,6 +73,7 @@ The generated CSS/JS should be imported into your HTML template manually. For ex
 
 > Site CSS/JS should always be generated before the App start, 
 > there's a sample gulp task to automate this: <https://github.com/brick-js/brick-asset#gulp-task>
+
 ## Source Code
 
 <https://github.com/brick-js/brick.js/tree/master/examples/static-resources>
