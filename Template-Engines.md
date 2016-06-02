@@ -25,6 +25,185 @@ The context object passed by `done` callback (see: [[REST Routers]]) will be ren
 `bricks/hello-world/router.js`:
 
 ```javascript
+exports.url = '/';
+exports.get = function(req, done, fail){
+    done({
+        title: 'Hello World'
+    });
+};
+```
+
+`bricks/hello-world/view.html`:
+
+```liquid
+<html>
+<body>
+  <h1>{{title}}</h1>
+</body>
+</html>
+```
+
+The `title` will be injected into the `<h1>`, and the render result for `bricks/hello-world` will be:
+
+```html
+<html>
+<body>
+  <h1>Hello World</h1>
+</body>
+</html>
+```
+
+## For Loop
+
+[For Loop][liquid.iteration] is a common syntax for template engines. For example, we need to show a list of users:
+
+```javascript
+exports.get = function(req, done, fail){
+    done({
+        title: 'Hello World',
+        users: [{
+            name: 'Alice',
+            gender: 0
+        },{
+            name: 'Bob',
+            gender: 1
+        }]
+    });
+};
+```
+
+In Liquid, `{% for %}` is used to iterate within an array:
+
+```liquid
+  <h1>{{title}}</h1>
+  {% for user in users %}
+    <h2>{{user.name}}</h2>   
+    <p>{{user.gender}}</p>
+  {% endfor %}
+```
+
+This will be rendered as:
+
+```html
+  <h1>Hello World</h1>
+  <h2>Alice</h2>   
+  <p>0</p>
+  <h2>Bob</h2>   
+  <p>1</p>
+```
+
+## If/Else
+
+[If/Else][liquid.if] is used to establish a simple control flow using bool expressions.
+For example, we need to output `"Male"` for `user.gender==1`, and `"female"` for `0`.
+
+```liquid
+  {% for user in users %}
+    <h2>{{user.name}}</h2>   
+    <p>
+    {% if user.gender == 1 %}
+      Male
+    {% else %}
+      Female
+    {% endif %}
+    </p>
+  {% endfor %}
+```
+
+The rendered HTML:
+
+```html
+<h2>Alice</h2>
+<p>Female</p>
+<h2>Bob</h2>
+<p>Male</p>
+```
+
+## Filters
+
+In liquid, [Filters][liquid.filters] are used to change the output of context objects, they're separated by `|`.
+
+For example, we need to change the output of `user.birthday`:
+
+```javascript
+exports.get = function(req, done, fail){
+    done({
+        users: [{
+            name: 'Alice',
+            gender: 0,
+            birthday: new Date(1991, 4, 13)
+        },{
+            name: 'Bob',
+            gender: 1,
+            birthday: new Date(1993, 2, 20)
+        }]
+    });
+};
+```
+
+We can apply `date` filter to `user.birthday`:
+
+```liquid
+  {% for user in users %}
+    <h2>{{user.name}}</h2>   
+    <p>{{user.birthday | date: '%Y-%m-%d'}}</p>
+  {% endfor %}
+```
+
+The rendered HTML:
+
+```html
+<h2>Alice</h2>
+<p>1991-05-13</p>
+<h2>Bob</h2>
+<p>1991-03-20</p>
+```
+
+For more Liquid filters, refer to [Liquid Documentation][liquid].
+
+## Write a Custom Filter
+
+It's useful to write custom filters for your business logic.
+For example, we need `user.gender` to be transformed into `"male"` or `"female"` by a `gender` filter:
+
+```
+<p>{{user.gender | gender}}</p>
+```
+
+Now it's time to implement the `gender` filter!
+
+Before you register the `liquid` engine to the `brk` instance,
+you're allowed to register custom filters to the `liquid` instance:
+
+```
+// file: index.js
+var liquid = new Liquid();
+
+liquid.registerFilters({
+    gender: function(g){
+        return g ? 'Male' : 'Female';
+    } 
+});
+
+brk.engine('.html', liquid);
+```
+
+Then we make use of the `gender` filter within the `view.html`:
+
+```liquid
+  {% for user in users %}
+    <h2>{{user.name}}</h2>   
+    <p>{{user.gender | gender}}</p>
+  {% endfor %}
+```
+
+The rendered HTML:
+
+```html
+<h2>Alice</h2>
+<p>Female</p>
+<h2>Bob</h2>
+<p>Male</p>
 ```
 
 ## Multiple Engines
@@ -51,6 +230,9 @@ var brk = brickJs({
 
 <https://github.com/brick-js/brick.js/tree/master/examples/template-engines>
 
+[liquid.if]: https://shopify.github.io/liquid/tags/control-flow/#if
+[liquid.filters]: https://shopify.github.io/liquid/basics/introduction/#filters
+[liquid.iteration]: https://shopify.github.io/liquid/tags/iteration/
 [liquid]: https://shopify.github.io/liquid/basics/introduction/
 [config.view]: https://github.com/brick-js/brick.js#view
 [template-systems]: https://en.wikipedia.org/wiki/Web_template_system
