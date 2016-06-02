@@ -43,7 +43,7 @@ exports.get = function(req, done, fail){
 </html>
 ```
 
-The `title` will be injected into the `<h1>`, and the render result for `bricks/hello-world` will be:
+The `title` will be injected into the `<h1>`, and the rendered HTML for `bricks/hello-world` will be:
 
 ```html
 <html>
@@ -206,6 +206,8 @@ The rendered HTML:
 <p>Male</p>
 ```
 
+For more `brick-liquid` usage, see the [brick-liquid Documentation][brick-liquid].
+
 ## Multiple Engines
 
 It's possible to use different engines according to file extention in [Brick.JS][brick.js]:
@@ -213,6 +215,7 @@ It's possible to use different engines according to file extention in [Brick.JS]
 ```
 var Liquid = require('brick-liquid');
 var Hbs = require('brick-hbs');
+
 brk.engine('.html', new Liquid());   // Liquid engine for .hbs file
 brk.engine('.hbs', Hbs.brick());     // Handlebars engine for .hbs file
 ```
