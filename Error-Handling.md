@@ -1,4 +1,4 @@
-Brick.JS catch errors from [REST routers](https://github.com/brick-js/brick.js/wiki/Routers), 
+Brick.JS catch errors from [[REST routers]], 
 including `fail(err)` and `throw err` (not for async).
 This article explains:
 
