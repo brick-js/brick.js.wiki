@@ -75,26 +75,26 @@ exports.get = function(req, done, fail){
 In Liquid, `{% for %}` is used to iterate within an array:
 
 ```liquid
-  <h1>{{title}}</h1>
+<h1>{{title}}</h1>
 
-  {% for user in users %}
+{% for user in users %}
 
-    <h2>{{user.name}}</h2>   
-    <p>{{user.gender}}</p>
+  <h2>{{user.name}}</h2>   
+  <p>{{user.gender}}</p>
 
-  {% endfor %}
+{% endfor %}
 ```
 
 This will be rendered as:
 
 ```html
-  <h1>Hello World</h1>
+<h1>Hello World</h1>
 
-  <h2>Alice</h2>   
-  <p>0</p>
+<h2>Alice</h2>   
+<p>0</p>
 
-  <h2>Bob</h2>   
-  <p>1</p>
+<h2>Bob</h2>   
+<p>1</p>
 ```
 
 ## If/Else
@@ -103,19 +103,19 @@ This will be rendered as:
 For example, we need to output `"Male"` for `user.gender==1`, and `"female"` for `0`.
 
 ```liquid
-  {% for user in users %}
+{% for user in users %}
 
-    <h2>{{user.name}}</h2>   
+  <h2>{{user.name}}</h2>   
 
-    <p>
+  <p>
     {% if user.gender == 1 %}
       Male
     {% else %}
       Female
     {% endif %}
-    </p>
+  </p>
 
-  {% endfor %}
+{% endfor %}
 ```
 
 The rendered HTML:
@@ -153,12 +153,12 @@ exports.get = function(req, done, fail){
 We can apply `date` filter to `user.birthday`:
 
 ```liquid
-  {% for user in users %}
+{% for user in users %}
 
-    <h2>{{user.name}}</h2>   
-    <p>{{user.birthday | date: '%Y-%m-%d'}}</p>
+  <h2>{{user.name}}</h2>   
+  <p>{{user.birthday | date: '%Y-%m-%d'}}</p>
 
-  {% endfor %}
+{% endfor %}
 ```
 
 The rendered HTML:
@@ -166,6 +166,7 @@ The rendered HTML:
 ```html
 <h2>Alice</h2>
 <p>1991-05-13</p>
+
 <h2>Bob</h2>
 <p>1991-03-20</p>
 ```
@@ -202,12 +203,12 @@ brk.engine('.html', liquid);
 Then we make use of the `gender` filter within the `view.html`:
 
 ```liquid
-  {% for user in users %}
+{% for user in users %}
 
-    <h2>{{user.name}}</h2>   
-    <p>{{user.gender | gender}}</p>
+  <h2>{{user.name}}</h2>   
+  <p>{{user.gender | gender}}</p>
 
-  {% endfor %}
+{% endfor %}
 ```
 
 The rendered HTML:
