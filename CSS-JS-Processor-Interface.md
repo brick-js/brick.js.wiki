@@ -52,3 +52,4 @@ Now available processors:
 
 [brick.js]: https://github.com/brick-js/brick.js
 [brick-asset]: https://github.com/brick-js/brick-asset
+[brick-less]: https://github.com/brick-js/brick-less
