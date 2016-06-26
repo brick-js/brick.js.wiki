@@ -12,7 +12,7 @@ var brickJs = require('brick.js');
 var Liquid = require('brick-liquid');
 
 var brk = brickJs();
-brk.engine('.html', new Liquid());   // Liquid engine for .hbs file
+brk.engine('.html', Liquid());   // Liquid engine for .hbs file
 ```
 
 After `brk` instance is initialized, we register a [Liquid][brick-liquid] template engine for `.html` views.
@@ -189,12 +189,10 @@ you're allowed to register custom filters to the `liquid` instance:
 
 ```javascript
 // file: index.js
-var liquid = new Liquid();
+var liquid = Liquid();
 
-liquid.registerFilters({
-    gender: function(g){
-        return g ? 'Male' : 'Female';
-    } 
+liquid.registerFilter('gender', function(g) {
+    return g ? 'Male' : 'Female';
 });
 
 brk.engine('.html', liquid);
@@ -231,7 +229,7 @@ It's possible to use different engines according to file extention in [Brick.JS]
 var Liquid = require('brick-liquid');
 var Hbs = require('brick-hbs');
 
-brk.engine('.html', new Liquid());   // Liquid engine for .hbs file
+brk.engine('.html', Liquid());   // Liquid engine for .hbs file
 brk.engine('.hbs', Hbs.brick());     // Handlebars engine for .hbs file
 ```
 
