@@ -21,7 +21,7 @@ Say we have a layout brick with `bricks/default-layout/view.html`:
   <title>{{title}}</title>
   <meta charset="UTF-8">
 </head>
-<body> {{ block }} </body>
+<body> {% block %} </body>
 </html>
 ```
 
@@ -34,7 +34,7 @@ We apply this layout to `homepage` brick with `{% layout %}` syntax provide by [
 `bricks/homepage/view.html`:
 
 ```liquid
-{%extend 'default-layout'%}
+{%layout 'default-layout'%}
 
 <div class="container"> 
   <h2> {{title}} </h2>
@@ -77,12 +77,12 @@ The rendered HTML for `homepage` will be:
 Template partials are included via `{% include %}` syntax in [Liquid][brick-liquid]:
 
 ```liquid
-{%extend 'default-layout'%}
+{%layout 'default-layout'%}
 
 <div class="container"> 
   <h2> {{title}} </h2>
 
-  {% include "user" foo=title %}
+  {% include "user" foo:title %}
 
 </div>
 ```
