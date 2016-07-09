@@ -60,6 +60,8 @@ GET Function (`exports.get`) will be called when:
 
 `exports.get` is supposed to do some business logic, and finally resolve template context for `view.html` of current brick.
 
+> The context finally passed into template is `_.defaults(currentCtx, parentCtx, res.locals, req.app.locals)`.
+
 ### this
 
 Type: `<Object>`
@@ -91,7 +93,7 @@ Should be called when context is resolved without error. Async resolving is supp
 The `context` object with which `done` is called will be merged into parent context,
 and rendered into template file (Typically, `view.html`).
 
-> Parent context exists when you're using template partials or layouts, see [[Partials and Layout]].
+> Parent context exists when you're using template partials or layouts, see [[Partials and Layouts]].
 
 ### fail
 
