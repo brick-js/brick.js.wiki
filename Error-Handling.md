@@ -1,5 +1,5 @@
-Brick.JS catch errors from [[REST routers]], 
-including `fail(err)` and `throw err` (not for async).
+Brick.JS catch errors from [[REST routers]] exactly like [Express.js][express], 
+including `next(err)` and `throw err` (not for async).
 This article explains:
 
 * How to throw an Error, 
@@ -11,18 +11,18 @@ This article explains:
 To do this, you can simply throw an error within any of the REST routers:
 
 ```javascript
-exports.post = function(req, done, fail, res){
+exports.post = function(req, res, next){
   throw(new Error('some bad thing happened'));
 };
 ```
 
-But `fail()` shall be called if the `Error` is generated asynchronously:
+While `next(err)` should be called if `Error`s are generated asynchronously:
 
 ```javascript
-exports.post = function(req, done, fail, res){
+exports.post = function(req, res, next){
   Promise.resolve(sth)
-    .then(done)
-    .catch(fail);
+    .then(x => res.render(x))
+    .catch(next);
 };
 ```
 
@@ -31,10 +31,10 @@ exports.post = function(req, done, fail, res){
 In order to set HTTP status code, set `Error.status` before throw.
 
 ```javascript
-exports.post = function(req, done, fail, res){
+exports.post = function(req, res, next){
   var e = new Error('some bad thing happened');
   e.status = 400;
-  fail(e);
+  next(e);
 };
 ```
 
@@ -54,14 +54,15 @@ A typical `error` brick looks like:
 `router.js`:
 
 ```javascript
-exports.get = function(req, done, fail, res){
+exports.get = function(req, res, next){
     var err = this.error;
-    res.status(err.status || 500);
     console.error(err);
-    done({
-        message: err.message.toUpperCase(),
-        stack: err.stack
-    });
+    res
+        .status(err.status || 500)
+        .render({
+            message: err.message.toUpperCase(),
+            stack: err.stack
+        });
 }
 ```
 
@@ -78,3 +79,5 @@ exports.get = function(req, done, fail, res){
 ```
 
 You are free to include different Template partials according to `err.status`.
+
+[express]: http://expressjs.com/
