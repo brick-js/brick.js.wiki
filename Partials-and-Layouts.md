@@ -46,8 +46,8 @@ We apply this layout to `homepage` brick with `{% layout %}` syntax provide by [
 ```javascript
 exports.url = '/';
 
-exports.get = function(req, done, fail){
-    done({
+exports.get = function(req, res, next){
+    res.render({
         title: 'Hello World'
     });
 };
@@ -93,10 +93,10 @@ Context object can be accessed via `this` in [[REST Routers]].
 `bricks/user/router.js`:
 
 ```javascript
-exports.get = function(req, done, fail){
+exports.get = function(req, res, next){
     console.log(this.title);  // Hello World
     console.log(this.foo);    // Hello World
-    done({
+    res.render({
         greetings: 'Alice: ' + this.foo
     });
 };
