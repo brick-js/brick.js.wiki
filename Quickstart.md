@@ -50,8 +50,8 @@ Create a router file `hello-world/router.js` for your brick:
 ```bash
 // file: myapp/bricks/hello-world/router.js
 exports.url = '/';
-exports.get = function(req, done, fail, res){
-    done({
+exports.get = function(req, res, next){
+    res.render({
         title: 'Hello World',
         content: 'This is my first brick!'
     });
@@ -59,7 +59,7 @@ exports.get = function(req, done, fail, res){
 ```
 
 * `exports.url` indicates Brick.JS to run `hello-world` when '/' is requested.
-* `exports.get` declares a GET router to resolve template context via `done` callback.
+* `exports.get` declares a GET router to resolve template context via `res.render` callback.
 
 > Router filename is configurable via `config.router`, see: <https://github.com/brick-js/brick.js#router>
 > 
