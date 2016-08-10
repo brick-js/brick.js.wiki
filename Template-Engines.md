@@ -20,14 +20,14 @@ Your views will be rendered as a [Liquid][liquid] template.
 
 ## Dynamic Content
 
-The context object passed by `done` callback (see: [[REST Routers]]) will be rendered into corresponding views.
+The context object passed by `res.render` callback (see: [[REST Routers]]) will be rendered into corresponding views.
 
 `bricks/hello-world/router.js`:
 
 ```javascript
 exports.url = '/';
-exports.get = function(req, done, fail){
-    done({
+exports.get = function(req, res, next){
+    res.render({
         title: 'Hello World'
     });
 };
@@ -58,8 +58,8 @@ The `title` will be injected into the `<h1>`, and the rendered HTML for `bricks/
 [For Loop][liquid.iteration] is a common syntax for template engines. For example, we need to show a list of users:
 
 ```javascript
-exports.get = function(req, done, fail){
-    done({
+exports.get = function(req, res, next){
+    res.render({
         title: 'Hello World',
         users: [{
             name: 'Alice',
@@ -135,8 +135,8 @@ In liquid, [Filters][liquid.filters] are used to change the output of context ob
 For example, we need to change the output of `user.birthday`:
 
 ```javascript
-exports.get = function(req, done, fail){
-    done({
+exports.get = function(req, res, next){
+    res.render({
         users: [{
             name: 'Alice',
             gender: 0,
