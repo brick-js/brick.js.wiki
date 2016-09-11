@@ -84,21 +84,17 @@ There stylesheets will be prefixed by Brick.JS and applied to corresponding DOM 
 
 ## Style Folder
 
-One brick could also contain multiple stylesheets files, they should be placed into a single folder called `style/`.
+The path for entry CSS of each brick can be one of `style.css`, `style/index.css`, `style.less`, `style/index.less`.
+CSS within these **Entry Files** will be prefix with `.brk-<Brick-ID>` class.
 
-* `style/index.css` and `style.css` are called **Entry Files**, 
-CSS within Entry File will be prefix with `.brk-<Brick-ID>` class.
-
-* other files within `style/` (like `style/footer.less`) are called **None Entry Files**, 
-CSS within None Entry Files will also be prefixed with `.<file-name>` class in addition.
-
-For example:
+Non-entry files within `style/` directory (eg. `style/footer.less`) WILL NOT be parsed by default.
+But you can import them using LESS syntax, for example:
 
 ```
 hello-world/
    ├── view.html
    └── style/
-       |─ index.css
+       |─ index.less
        └─ footer.less
 ```
 
@@ -108,6 +104,9 @@ With file contents:
 // file: style/index.css
 &{
   background: #f5f5f5;
+}
+.footer{
+  @import './footer.less';
 }
 // file: style/footer.less
 &{
