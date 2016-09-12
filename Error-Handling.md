@@ -40,22 +40,36 @@ exports.post = function(req, res, next){
 
 If no `status` set, Brick.JS will set status code to 500.
 
+## Catch 404
+
+Brick.JS provides `brick.expressCatch404` middleware for convenience.
+Simply `app.use(brick.expressCatch404)` to enable this middleware.
+
 ## Customize Error Page
 
-Brick.JS provides a default error page:
+Brick.JS does not provide error pages by default. 
+Errors passed to `next` will be handled by Express.js by default.
 
-```html
-<pre><code>{{err.stack}}</code></pre>
+You can register an *error brick* to Brick.JS (after all middlewares):
+
+```javascript
+// middlewares
+app.use(brick.express);
+app.use(brick.expressCatch404);
+// error handler brick
+app.use(brick.expressErrorHandler({
+    // register the brick called 'error' as an error handler brick.
+    brick: 'error'
+});
 ```
 
-You can override this by creating a normal *brick* named `"error"`.
 A typical `error` brick looks like:
 
 `router.js`:
 
 ```javascript
 exports.get = function(req, res, next){
-    var err = this.error;
+    var err = res.locals.error;
     console.error(err);
     res
         .status(err.status || 500)
@@ -68,7 +82,7 @@ exports.get = function(req, res, next){
 
 > `exports.get` will always be called regardless the entry METHOD of current HTTP request.
 > 
-> `this` refers to current context, see: [[REST Routers]].
+> `res.locals` refers to current context, see: [[REST Routers]].
 
 
 `view.html`:
