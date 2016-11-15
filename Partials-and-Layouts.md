@@ -95,7 +95,7 @@ Context object can be accessed via `res.locals` in [[REST Routers]].
 ```javascript
 exports.get = function(req, res, next){
     console.log(res.locals.title);  // Hello World
-    console.log(res.locales.foo);    // Hello World
+    console.log(res.locals.foo);    // Hello World
     res.render({
         greetings: 'Alice: ' + res.locals.foo
     });
