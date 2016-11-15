@@ -62,12 +62,6 @@ GET Function (`exports.get`) will be called when:
 
 > The context finally passed into template is `_.assign({}, req.app.locals, parentCtx, res.locals, ctx)`.
 
-### this
-
-Type: `<Object>`
-
-`this` within GET Function refers to the parent context (see below).
-
 ### req
 
 Type: `Object`
@@ -81,6 +75,11 @@ See: <http://expressjs.com/en/api.html#req>
 The `res` is exactly an [Express Response][express-response] with properties like `res.send`, `res.status`, `res.redirect` **except** `res.render`.
 
 See: <http://expressjs.com/en/api.html#res>
+
+### res.locals
+
+
+`this` within GET Function refers to the parent context (see below).
 
 ### res.render
 
