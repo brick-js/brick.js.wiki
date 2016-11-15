@@ -2,8 +2,8 @@ Partials and layouts are common practices to enable code-reuse for template file
 [Brick.JS][brick.js] provides partials and layouts with extended behaviors:
 
 * The context can be specified in partial/layout controllers (see: [[REST Routers]]).
-* The context will be inherited within partials/layouts recursively.
-* `this` in REST controllers refer to the context of the parent template.
+* The context within partials/layouts inherit from the parent recursively.
+* `res.locals` in REST controllers contains the context of the parent template, and the hash object.
 
 [Brick.JS][brick.js] supports multiple [template engines][template-systems],
 this article takes [Liquid][brick-liquid] engine for example.
@@ -88,16 +88,16 @@ Template partials are included via `{% include %}` syntax in [Liquid][brick-liqu
 ```
 
 `foo=title` will inject a context variable `foo` into the included `user` brick.
-Context object can be accessed via `this` in [[REST Routers]].
+Context object can be accessed via `res.locals` in [[REST Routers]].
 
 `bricks/user/router.js`:
 
 ```javascript
 exports.get = function(req, res, next){
-    console.log(this.title);  // Hello World
-    console.log(this.foo);    // Hello World
+    console.log(res.locals.title);  // Hello World
+    console.log(res.locales.foo);    // Hello World
     res.render({
-        greetings: 'Alice: ' + this.foo
+        greetings: 'Alice: ' + res.locals.foo
     });
 };
 ```
