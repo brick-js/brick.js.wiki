@@ -78,8 +78,9 @@ See: <http://expressjs.com/en/api.html#res>
 
 ### res.locals
 
+Type: `Object`
 
-`this` within GET Function refers to the parent context (see below).
+`res.locals` is the Express.js' `res.locals`, with parent context and hash object injected.
 
 ### res.render
 
